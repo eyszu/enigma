@@ -309,7 +309,7 @@ public sealed class EnigmaApp : Router, IDisposable
         }
 
         var sb = new StringBuilder();
-        string version = typeof(EnigmaApp).Assembly.GetName().Version?.ToString(3) ?? "0.1.0";
+        string version = typeof(EnigmaApp).Assembly.GetName().Version?.ToString(3) ?? "1.0";
         sb.AppendLine($"{Log.Bold("Enigma " + version)} listening on {Log.Cyan($"http://{Settings.Host}:{Port}")}");
         sb.AppendLine(Log.Dim($"  {(Development ? "development" : "production")} mode, {_reactors.Length} reactor(s)" +
                               (Development ? "; detailed error pages are ON (set ENIGMA_ENV=production to turn them off)" : "")));
