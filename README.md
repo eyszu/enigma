@@ -1,3 +1,5 @@
+<img width="300" height="300" alt="Chibi Void Sorcerer with Cosmic Orbs" src="https://github.com/user-attachments/assets/2221a3a6-6997-49fe-9d18-07192a92b165" />
+
 # Enigma
 
 An extremely fast, fully async, ExpressJS-style web microframework for .NET 
