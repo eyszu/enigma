@@ -37,6 +37,11 @@ public sealed class Request
     internal FormLimits FormLimits = new();
     internal JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
+    /// <summary>
+    /// Forces JSON for error responses (404, 405, 500...). Set it in a middleware for API paths so clients always get JSON.
+    /// </summary>
+    public bool PreferJson { get; set; }
+
     private string? _path, _query, _id;
     private FormData? _form;
     private Dictionary<string, object?>? _items;
@@ -57,6 +62,7 @@ public sealed class Request
         Depth = 0;
         _path = _query = _id = null;
         _form = null;
+        PreferJson = false;
         _items?.Clear();
     }
 

@@ -46,6 +46,12 @@ public sealed class EnigmaApp : Router, IDisposable
         return this;
     }
 
+    /// <summary>
+    /// The built-in error handler (the rich development page, or the minimal production response).
+    /// Call it from your own <see cref="OnError"/> for the errors you do not handle yourself.
+    /// </summary>
+    public void DefaultErrorHandler(Exception error, Request req, Response res) => ErrorPage.Handle(this, error, req, res);
+
     /// <summary>Handles requests no route matched. The status is already 404.</summary>
     public EnigmaApp NotFound(Handler handler, [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)
     {
@@ -309,7 +315,7 @@ public sealed class EnigmaApp : Router, IDisposable
         }
 
         var sb = new StringBuilder();
-        string version = typeof(EnigmaApp).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
+        string version = typeof(EnigmaApp).Assembly.GetName().Version?.ToString(3) ?? "1.0.1";
         sb.AppendLine($"{Log.Bold("Enigma " + version)} listening on {Log.Cyan($"http://{Settings.Host}:{Port}")}");
         sb.AppendLine(Log.Dim($"  {(Development ? "development" : "production")} mode, {_reactors.Length} reactor(s)" +
                               (Development ? "; detailed error pages are ON (set ENIGMA_ENV=production to turn them off)" : "")));

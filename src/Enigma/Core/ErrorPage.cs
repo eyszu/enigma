@@ -24,6 +24,11 @@ internal static partial class ErrorPage
 
     private static Kind Negotiate(Request req)
     {
+        if (req.PreferJson)
+        {
+            return Kind.Json;
+        }
+
         string accept = req.Header("Accept") ?? "";
         if (accept.Contains("text/html", StringComparison.OrdinalIgnoreCase))
         {
