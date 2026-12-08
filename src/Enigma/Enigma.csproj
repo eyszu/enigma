@@ -1,12 +1,19 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>Enigma</RootNamespace>
     <AssemblyName>Enigma</AssemblyName>
-    <PackageId>Enigma</PackageId>
-    <Version>1.0</Version>
+    <PackageId>Enigma-Framework</PackageId>
+    <Version>1.0.1</Version>
+    <Authors>Eyszu</Authors>
     <Description>A fast, fully async, Express-style web microframework for .NET on Linux (epoll).</Description>
     <PackageTags>http;server;epoll;linux;express;middleware;multipart</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/eyszu/enigma</RepositoryUrl>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 </Project>
