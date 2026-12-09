@@ -127,5 +127,6 @@ Measured it with `wrk` on this 2-vCPU machine, where `wrk` shares the CPUs with 
 
 ## Real world example
 - [Timeless](https://github.com/eyszu/timeless)
+- [Mise](https://github.com/eyszu/mise)
   
 ## MIT License
