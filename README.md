@@ -4,6 +4,13 @@
 
 An extremely fast, fully async, ExpressJS-style web microframework for .NET 
 
+### Installation
+
+```bash
+dotnet new web
+dotnet add package Enigma-Framework --version 1.0.0
+```
+
 ### Quickstart
 
 ```csharp
@@ -32,13 +39,6 @@ app.Post("/upload", async (req, res) =>
 
 app.Listen(3000);                                               // blocks until Ctrl+C / SIGTERM
 ```
-### Installation
-
-```bash
-dotnet new web
-dotnet add package Enigma-Framework --version 1.0.0
-```
-
 
 ### Full documentation in [DOCS](https://github.com/eyszu/enigma/blob/main/DOCS.md)
   
